@@ -4,6 +4,8 @@ How long does it take to turn five local clips into a 30-second appointment stor
 
 The test uses a fictional missed call, an automatic reply, a customer booking and a calendar update. Each renderer independently composites the same 11 shots and animated overlays at 1920 × 1080, 30 fps. The deliverable is a silent H.264 MP4 with 900 frames.
 
+See the separate [matched workload report](matched/README.md) for cuts, animated text and vertical audio. Those six-second tests use PNG transport for Remotion. The 30-second results below use JPEG quality 95.
+
 ## Measured results
 
 | Median per trial | Ridge | Remotion | Remotion / Ridge |

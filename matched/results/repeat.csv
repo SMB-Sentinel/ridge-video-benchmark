@@ -1,0 +1,13 @@
+reference,repeat,same_bytes,mean_ssim,min_ssim,min_frame
+cuts-1-Ridge.mp4,cuts-2-Ridge.mp4,False,0.9960882722222222,0.990586,71
+cuts-1-Ridge.mp4,cuts-3-Ridge.mp4,False,0.9962835166666667,0.990818,71
+cuts-1-Remotion.mp4,cuts-2-Remotion.mp4,True,1.0,1.0,
+cuts-1-Remotion.mp4,cuts-3-Remotion.mp4,True,1.0,1.0,
+type-1-Ridge.mp4,type-2-Ridge.mp4,True,1.0,1.0,
+type-1-Ridge.mp4,type-3-Ridge.mp4,True,1.0,1.0,
+type-1-Remotion.mp4,type-2-Remotion.mp4,True,1.0,1.0,
+type-1-Remotion.mp4,type-3-Remotion.mp4,True,1.0,1.0,
+vertical-1-Ridge.mp4,vertical-2-Ridge.mp4,False,0.9963796666666667,0.991685,179
+vertical-1-Ridge.mp4,vertical-3-Ridge.mp4,False,0.9963399777777778,0.991689,179
+vertical-1-Remotion.mp4,vertical-2-Remotion.mp4,False,0.9967268722222222,0.991712,179
+vertical-1-Remotion.mp4,vertical-3-Remotion.mp4,False,0.9967867833333334,0.991673,179

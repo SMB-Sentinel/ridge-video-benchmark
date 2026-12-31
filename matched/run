@@ -1,0 +1,20 @@
+#!/bin/bash
+# Create a disposable working directory without modifying the reference suite.
+set -eu
+cd "$(dirname "$0")/.."
+if [[ $# != 1 || ! $1 =~ ^[a-zA-Z0-9]+$ ]]; then
+  echo "Usage: matched/run NEWNAME" >&2
+  exit 2
+fi
+dest="review/$1"
+mkdir -p review
+mkdir "$dest"
+cp matched/{bench.py,film.jsx,inspect_results.py,prepare.py,render.py,repeat.py,ridge.py,run.cjs,sheets.sh} native.py rights.json "$dest/"
+cd "$dest"
+ln -s ../../src src
+ln -s ../../ridge.so ridge.so
+python bench.py
+python inspect_results.py
+python repeat.py
+bash sheets.sh
+python ../../matched/check.py results
