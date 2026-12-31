@@ -1,0 +1,68 @@
+namespace engine
+
+extern service Canvas {
+    fn save(c: u64) = "cairo_save"
+    fn restore(c: u64) = "cairo_restore"
+    fn shift(c: u64, x: f64, y: f64) = "cairo_translate"
+    fn scale(c: u64, x: f64, y: f64) = "cairo_scale"
+    fn bitmap(c: u64, s: u64, x: f64, y: f64) = "cairo_set_source_surface"
+    fn black(c: u64, r: f64, g: f64, b: f64) = "cairo_set_source_rgb"
+    fn paint(c: u64, alpha: f64) = "cairo_paint_with_alpha"
+}
+
+fn ease(t: f64, mode: f64) -> f64 {
+    if mode == 1.0 { t*t*(3.0-2.0*t) }
+    else if mode == 2.0 { 1.0-(1.0-t)*(1.0-t)*(1.0-t) }
+    else { t }
+}
+
+fn mix(a: f64, b: f64, t: f64) -> f64 { a+(b-a)*t }
+
+fn fade(age: f64, duration: f64) -> f64 {
+    if age >= duration { 1.0 } else { ease(age/duration, 1.0) }
+}
+
+// Each layer has 7 parameters and one or more 6-value keys.
+// End is exclusive. Hold the last key until the layer exits.
+@export("compose")
+pub fn compose(c: u64, w: f64, h: f64, frame: f64, surfaces: [u64], offsets: [u64], data: [f64]) -> i32 {
+    provide { Canvas } {
+        Canvas.black(c,0.0,0.0,0.0)
+        Canvas.paint(c,1.0)
+        for i in 0..surfaces.len() {
+            let p = offsets[i]
+            let age = frame-data[p]
+            if age < 0.0 || frame >= data[p+1] { continue }
+            let a = p+7
+            loop {
+                if a+6 >= offsets[i+1] || data[a+6] > age { break }
+                a += 6
+            }
+            let b = if a+6 < offsets[i+1] { a+6 } else { a }
+            let t = if a == b { 0.0 } else { ease((age-data[a])/(data[b]-data[a]),data[a+5]) }
+            let x = mix(data[a+1],data[b+1],t)
+            let y = mix(data[a+2],data[b+2],t)
+            let alpha = mix(data[a+4],data[b+4],t)*fade(age,data[p+2])*fade(data[p+1]-1.0-frame,data[p+3])
+            let sw = data[p+4]
+            let sh = data[p+5]
+            let fit = data[p+6]
+            let base = if fit == 0.0 { 1.0 }
+                else if (w/sw > h/sh) == (fit == 1.0) { w/sw } else { h/sh }
+            let z = base*mix(data[a+3],data[b+3],t)
+            Canvas.save(c)
+            Canvas.shift(c,x,y)
+            Canvas.scale(c,z,z)
+            Canvas.bitmap(c,surfaces[i],0.0-sw/2.0,0.0-sh/2.0)
+            Canvas.paint(c,alpha)
+            Canvas.restore(c)
+        }
+    }
+    1
+}
+
+test "smooth ramp and cuts" {
+    assert fade(0.0,0.0) == 1.0
+    assert fade(0.0,8.0) == 0.0
+    assert fade(4.0,8.0) == 0.5
+    assert fade(8.0,8.0) == 1.0
+}

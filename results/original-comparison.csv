@@ -1,0 +1,7 @@
+trial,reference,decoded_frames,mean_SSIM,min_SSIM,min_frame_index
+1-Ridge,Ridge.mp4,900,0.9987642,0.990182,53
+1-Remotion,Remotion.mp4,900,1.0,1.0,0
+2-Remotion,Remotion.mp4,900,1.0,1.0,0
+2-Ridge,Ridge.mp4,900,0.9987699,0.990211,53
+3-Ridge,Ridge.mp4,900,0.9987701,0.990211,53
+3-Remotion,Remotion.mp4,900,1.0,1.0,0

@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+if [[ ! -x .tools/blood || ! -x .tools/clang ]]; then ./bootstrap; fi
+source env.sh
+cd engine
+mkdir -p vendor/lib
+cp "$(gcc -print-file-name=libcairo.so.2)" vendor/lib/libcairo.so
+blood check
+blood test
+blood build engine --release --emit cdylib -o ../ridge.so

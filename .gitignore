@@ -1,0 +1,13 @@
+.tools/
+.venv/
+__pycache__/
+node_modules/
+public/
+review/
+private/
+src/
+engine/vendor/
+*.so
+*.mp4
+*.time
+.env*

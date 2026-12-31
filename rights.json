@@ -1,0 +1,36 @@
+{
+  "license": "https://www.pexels.com/license/",
+  "licenseText": "Photos and videos on Pexels are free to use and may be modified. Attribution is not required. No endorsement implied. No redistribution as stock. All source audio excluded.",
+  "sources": [
+    {
+      "page": "https://www.pexels.com/video/close-up-of-person-using-smartphone-indoors-946147/",
+      "file": "https://videos.pexels.com/video-files/946147/946147-hd_1920_1080_30fps.mp4",
+      "credit": "Carlos Arribas",
+      "sha256": "4591ad3df616e4875dbada39cec6526724b7e47124655d7295bf0475ef4c222e"
+    },
+    {
+      "page": "https://www.pexels.com/video/woodworker-busy-at-work-6789901/",
+      "file": "https://videos.pexels.com/video-files/6789901/6789901-hd_1920_1080_25fps.mp4",
+      "credit": "Tima Miroshnichenko",
+      "sha256": "0885b5f133e0c5acfc58e48559351c01e33c39fdb0c72e5d5032e99bbf945d4b"
+    },
+    {
+      "page": "https://www.pexels.com/video/young-man-using-laptop-and-taking-notes-6789904/",
+      "file": "https://videos.pexels.com/video-files/6789904/6789904-hd_1920_1080_25fps.mp4",
+      "credit": "Tima Miroshnichenko",
+      "sha256": "2ae286b5eebcb253ace15de6d5bfad58d8cdbb8da8fe3d61a57706027e0d6455"
+    },
+    {
+      "page": "https://www.pexels.com/video/a-footage-of-a-man-polishing-a-wood-6790010/",
+      "file": "https://videos.pexels.com/video-files/6790010/6790010-hd_1920_1080_25fps.mp4",
+      "credit": "Tima Miroshnichenko",
+      "sha256": "a9aaae66065b77a127629b8102044b5912bf21681e46e3bda86acfb9d779d3f9"
+    },
+    {
+      "page": "https://www.pexels.com/video/man-wearing-protective-goggles-and-headphones-6790012/",
+      "file": "https://videos.pexels.com/video-files/6790012/6790012-hd_1920_1080_25fps.mp4",
+      "credit": "Tima Miroshnichenko",
+      "sha256": "44043f7cc82d487fb959573595bb9b20a7a540f2b868cab4621a61ecb93bad0f"
+    }
+  ]
+}
